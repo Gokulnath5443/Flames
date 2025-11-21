@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLAMES</title>
+    <style>
+        * {
+            margin: 0%;
+            padding: 0%;
+            box-sizing: border-box;
+
+        }
+
+        video{
+        position: absolute;
+        width:100%;
+        height: 100%;
+       object-fit: cover;
+        z-index: -1;
+        opacity: 0.4;
+        
+    }
+
+        body {
+            background-color: rgb(255, 254, 254);
+
+        }
+
+        .container {
+            background-color: rgb(255, 245, 245);
+            max-width: 50%;
+            margin: auto;
+            display: grid;
+            grid-template-rows: repeat(4, 1fr);
+            grid-template-columns: repeat(1, 1fr);
+            grid-template-areas:
+                'subcontainerheading'
+                'subcontainerinput'
+                'subcontainerinput'
+                'subcontainerbutton'
+            ;
+            position: relative;
+        }
+
+        .subcontainerheading {
+            grid-area: subcontainerheading;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 163px;
+            /* background-color: rgb(169, 70, 255); */
+
+        }
+
+        .iconsimg {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .iconsimgs {
+            width: 55px;
+            height: 55px;
+            position: relative;
+        }
+
+        .iconsimgs:nth-child(1) {
+            animation: bounce .6s infinite ease-in-out;
+            animation-delay: 0s;
+        }
+
+        .iconsimgs:nth-child(2) {
+            animation: bounce .6s infinite ease-in-out;
+            animation-delay: .1s;
+        }
+
+        .iconsimgs:nth-child(3) {
+            animation: bounce .6s infinite ease-in-out;
+            animation-delay: .2s;
+        }
+
+        .iconsimgs:nth-child(4) {
+            animation: bounce .6s infinite ease-in-out;
+            animation-delay: .3s;
+        }
+
+        .iconsimgs:nth-child(5) {
+            animation: bounce .6s infinite ease-in-out;
+            animation-delay: .4s;
+        }
+
+        .iconsimgs:nth-child(6) {
+            animation: bounce .6s infinite ease-in-out;
+            animation-delay: .5s;
+        }
+
+        .iconsimgs:nth-child(7) {
+            animation: bounce .6s infinite ease-in-out;
+            animation-delay: .6s;
+        }
+         .iconsimgs:nth-child(8) {
+            animation: bounce .6s infinite ease-in-out;
+            animation-delay: .7s;
+        }
+         .iconsimgs:nth-child(9) {
+            animation: bounce .6s infinite ease-in-out;
+            animation-delay: .8s;
+        }
+
+        @keyframes bounce {
+            0% {
+                top: 0px;
+            }
+
+            25% {
+                top: -10px;
+            }
+
+            50% {
+                top: -20px;
+            }
+
+            75% {
+                top: -10px;
+            }
+
+            100% {
+                top: 0px;
+            }
+
+        }
+
+        .subcontainerinput {
+            grid-area: subcontainerinput;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            /* background-color: rgb(225, 190, 255); */
+
+        }
+
+        .inputs:nth-child(1) {
+            width: 50%;
+            margin: 30px auto;
+            padding: 30px;
+            border-radius: 30px;
+            border: none;
+            font-size: large;
+            color: palevioletred;
+            box-shadow: 1px 4px 9px rgb(255, 85, 142);
+        }
+
+        .inputs:nth-child(2) {
+            font-size: large;
+            width: 50%;
+            margin: 30px auto;
+            padding: 30px;
+            border-radius: 30px;
+            border: none;
+            color: palevioletred;
+            box-shadow: 1px 4px 9px rgb(255, 85, 142);
+        }
+
+        .inputs:nth-child(1):focus {
+            box-shadow: 1px 4px 9px rgb(255, 0, 85);
+            outline: none;
+        }
+
+        .inputs:nth-child(2):focus {
+            box-shadow: 1px 4px 9px rgb(255, 0, 85);
+            outline: none;
+        }
+
+        .subcontainerbutton {
+            grid-area: subcontainerbutton;
+            /* background-color: rgb(169, 70, 255); */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+
+        }
+
+        .btn {
+            font-weight: bold;
+            font-size: larger;
+            color: rgb(255, 0, 85);
+            padding: 20px;
+            border-radius: 10px;
+            border: none;
+            box-shadow: 1px 4px 9px rgb(255, 85, 142);
+            background-color: rgb(255, 255, 255);
+
+        }
+
+        .btn1 {
+            font-weight: bold;
+            font-size: larger;
+            color: rgb(255, 0, 85);
+            padding: 4px;
+            border-radius: 10px;
+            border: none;
+            box-shadow: 1px 4px 9px rgb(255, 85, 142);
+            background-color: rgb(255, 255, 255);
+
+        }
+
+        #output1 {
+            background-color: rgb(255, 245, 245);
+            max-width: 50%;
+            width: 100%;
+            height: 100%;
+            max-height: 100%;
+            margin: auto;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+            display: none;
+            grid-template-columns: repeat(1, 1fr);
+            grid-template-rows: repeat(4, 1fr);
+            grid-template-areas:
+                'topdiv'
+                'bodydiv'
+                'bodydiv'
+                'closediv'
+            ;
+        }
+
+        #output2 {
+            background-color: rgb(255, 245, 245);
+            max-width: 50%;
+            width: 100%;
+            height: 100%;
+            max-height: 100%;
+            margin: auto;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+            display: none;
+            grid-template-columns: repeat(1, 1fr);
+            grid-template-rows: repeat(4, 1fr);
+            grid-template-areas:
+                'topdiv'
+                'bodydiv'
+                'bodydiv'
+                'closediv'
+            ;
+        }
+
+        #output3 {
+            background-color: rgb(255, 245, 245);
+            max-width: 50%;
+            width: 100%;
+            height: 100%;
+            max-height: 100%;
+            margin: auto;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+            display: none;
+            grid-template-columns: repeat(1, 1fr);
+            grid-template-rows: repeat(4, 1fr);
+            grid-template-areas:
+                'topdiv'
+                'bodydiv'
+                'bodydiv'
+                'closediv'
+            ;
+        }
+
+        #output4 {
+            background-color: rgb(255, 245, 245);
+            max-width: 50%;
+            width: 100%;
+            height: 100%;
+            max-height: 100%;
+            margin: auto;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+            display: none;
+            grid-template-columns: repeat(1, 1fr);
+            grid-template-rows: repeat(4, 1fr);
+            grid-template-areas:
+                'topdiv'
+                'bodydiv'
+                'bodydiv'
+                'closediv'
+            ;
+        }
+
+        #output5 {
+            background-color: rgb(255, 245, 245);
+            max-width: 50%;
+            width: 100%;
+            height: 100%;
+            max-height: 100%;
+            margin: auto;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+            display: none;
+            grid-template-columns: repeat(1, 1fr);
+            grid-template-rows: repeat(4, 1fr);
+            grid-template-areas:
+                'topdiv'
+                'bodydiv'
+                'bodydiv'
+                'closediv'
+            ;
+        }
+
+        #output6 {
+            background-color: rgb(255, 245, 245);
+            max-width: 50%;
+            width: 100%;
+            height: 100%;
+            max-height: 100%;
+            margin: auto;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+            display: none;
+            grid-template-columns: repeat(1, 1fr);
+            grid-template-rows: repeat(4, 1fr);
+            grid-template-areas:
+                'topdiv'
+                'bodydiv'
+                'bodydiv'
+                'closediv'
+            ;
+        }
+
+        .topdiv {
+            grid-area: topdiv;
+            /* background-color: aqua; */
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .bodydiv {
+            grid-area: bodydiv;
+            /* background-color: rgb(215, 255, 255); */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .closediv {
+            grid-area: closediv;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* background-color: rgb(233, 255, 255); */
+        }
+
+        #parag1 {
+            font-weight: bold;
+            font-size: xx-large;
+            color: rgb(255, 85, 142);
+        }
+
+        #parag2 {
+            font-weight: bold;
+            font-size: xx-large;
+            color: rgb(255, 85, 142);
+        }
+            #parag3 {
+            font-weight: bold;
+            font-size: xx-large;
+            color: rgb(255, 85, 142);
+        }
+
+        #parag4 {
+            font-weight: bold;
+            font-size: xx-large;
+            color: rgb(255, 85, 142);
+        }
+            #parag5 {
+            font-weight: bold;
+            font-size: xx-large;
+            color: rgb(255, 85, 142);
+        }
+
+        #parag6 {
+            font-weight: bold;
+            font-size: xx-large;
+            color: rgb(255, 85, 142);
+        }    #parag7 {
+            font-weight: bold;
+            font-size: xx-large;
+            color: rgb(255, 85, 142);
+        }
+
+        #parag8 {
+            font-weight: bold;
+            font-size: xx-large;
+            color: rgb(255, 85, 142);
+        }    #parag9 {
+            font-weight: bold;
+            font-size: xx-large;
+            color: rgb(255, 85, 142);
+        }
+
+        #parag10 {
+            font-weight: bold;
+            font-size: xx-large;
+            color: rgb(255, 85, 142);
+        }    #parag11 {
+            font-weight: bold;
+            font-size: xx-large;
+            color: rgb(255, 85, 142);
+        }
+
+        #parag12 {
+            font-weight: bold;
+            font-size: xx-large;
+            color: rgb(255, 85, 142);
+        }
+
+        .imoj {
+            font-size: xx-large;
+        }
+
+        .btn {
+            font-weight: bold;
+            font-size: larger;
+            color: rgb(255, 0, 85);
+            padding: 20px;
+            border-radius: 10px;
+            border: none;
+            box-shadow: 1px 4px 9px rgb(255, 85, 142);
+            background-color: rgb(255, 255, 255);
+        }
+    </style>
+</head>
+
+<body>
+    <video src="./Assert/istockphoto-1445942230-640_adpp_is.mp4" autoplay loop muted></video>
+    <div class="container">
+        <div class="subcontainerheading">
+            <div class="iconsimg">
+                <img class="iconsimgs" src="./Assert/icons8-tattoo-50.png" alt="">
+                <img class="iconsimgs" src="./Assert/icons8-letter-f-50.png" alt="">
+                <img class="iconsimgs" src="./Assert/icons8-l-50.png" alt="">
+                <img class="iconsimgs" src="./Assert/icons8-a-50.png" alt="">
+                <img class="iconsimgs" src="./Assert/icons8-mu-50.png" alt="">
+                <img class="iconsimgs" src="./Assert/icons8-letter-e-50.png" alt="">
+                <img class="iconsimgs" src="./Assert/icons8-s-50.png" alt="">
+            </div>
+        </div>
+        <div class="subcontainerinput">
+            <input type="text" class="inputs" id="textInput1" placeholder="NAME 1 : 🖤" oninput="upperCase()"> <input
+                type="text" class="inputs" id="textInput2" placeholder="NAME 2 : 💛" oninput="upperCase()">
+
+        </div>
+        <div class="subcontainerbutton"> <button class="btn" onclick="flames()">calculate</button>
+            <button class="btn1" onclick="reset()"><img src="./Assert/icons8-reset-50.png" alt=""></button>
+        </div>
+    </div>
+
+    <div id="output1">
+        <div class="topdiv">
+            <div class="para">
+                <p id="parag1">🖤</p>
+            </div>
+            <div class="imoj">💑</div>
+            <div class="para1">
+                <p id="parag2">💛</p>
+            </div>
+        </div>
+        <div class="bodydiv">
+            <div class="iconsimg">
+                <img class="iconsimgs" src="./Assert/icons8-letter-f-50.png" alt="">
+                <img class="iconsimgs" src="./Assert/icons8-r-50.png" alt="">
+                <img class="iconsimgs" src="./Assert/icons8-i-50.png" alt="">
+                <img class="iconsimgs" src="./Assert/icons8-e-50.png" alt="">
+                <img class="iconsimgs" src="./Assert/icons8-n-50.png" alt="">
+                <img class="iconsimgs" src="./Assert/icons8-d-50.png" alt="">
+                <img class="iconsimgs" src="./Assert/icons8-all-50.png" alt="">
+            </div>
+        </div>
+        <div class="closediv">
+            <a href=""><button class="btn">OK</button></a>
+        </div>
+    </div>
+    <div id="output2">
+        <div class="topdiv">
+            <div class="para">
+                <p id="parag3">🖤</p>
+            </div>
+            <div class="imoj">💑</div>
+            <div class="para1">
+                <p id="parag4">💛</p>
+            </div>
+        </div>
+        <div class="bodydiv">
+            <div class="iconsimg">
+                <img class="iconsimgs" src="./Assert/icons8-romantic-place-50.png" alt="">
+                <img class="iconsimgs" src="./Assert/icons8-l-50.png" alt="">
+                <img class="iconsimgs" src="./Assert/icons8-number-0-50.png" alt="">
+                <!-- <img class="iconsimgs" src="./Assert/icons8-love-arrow-50.png" alt=""> -->
+                <img class="iconsimgs" src="./Assert/icons8-v-50.png" alt="">
+                <img class="iconsimgs" src="./Assert/icons8-e-50.png" alt="">
+                <img class="iconsimgs" src="./Assert/icons8-fire-heart-50.png" alt="">
+            </div>
+        </div>
+        <div class="closediv">
+            <a href=""><button class="btn">OK</button></a>
+        </div>
+    </div>
+    <div id="output3">
+        <div class="topdiv">
+            <div class="para">
+                <p id="parag5">🖤</p>
+            </div>
+            <div class="imoj">💑</div>
+            <div class="para1">
+                <p id="parag6">💛</p>
+            </div>
+        </div>
+        <div class="bodydiv">
+            <div class="iconsimg">
+                 <img class="iconsimgs" src="./Assert/icons8-a-50.png" alt="">
+                <img class="iconsimgs" src="./Assert/icons8-letter-f-50.png" alt="">
+                <img class="iconsimgs" src="./Assert/icons8-letter-f-50.png" alt="">
+                <img class="iconsimgs" src="./Assert/icons8-e-50.png" alt="">
+                <img class="iconsimgs" src="./Assert/icons8-c-50.png" alt="">
+                <img class="iconsimgs" src="./Assert/icons8-t-50.png" alt="">
+                <img class="iconsimgs" src="./Assert/icons8-i-50.png" alt="">
+                 <img class="iconsimgs" src="./Assert/icons8-number-0-50.png" alt="">  
+                  <img class="iconsimgs" src="./Assert/icons8-n-50.png" alt=""> 
+            </div>
+        </div>
+        <div class="closediv">
+            <a href=""><button class="btn">OK</button></a>
+        </div>
+    </div>
+    <div id="output4">
+        <div class="topdiv">
+            <div class="para">
+                <p id="parag7">🖤</p>
+            </div>
+            <div class="imoj">💑</div>
+            <div class="para1">
+                <p id="parag8">💛</p>
+            </div>
+        </div>
+        <div class="bodydiv">
+            <div class="iconsimg">
+                <img class="iconsimgs" src="./Assert/icons8-mu-50.png" alt="">
+                <img class="iconsimgs" src="./Assert/icons8-a-50.png" alt="">
+                <img class="iconsimgs" src="./Assert/icons8-r-50.png" alt="">
+                <img class="iconsimgs" src="./Assert/icons8-r-50.png" alt="">
+                <img class="iconsimgs" src="./Assert/icons8-i-50.png" alt="">
+                <img class="iconsimgs" src="./Assert/icons8-a-50.png" alt="">
+                <img class="iconsimgs" src="./Assert/icons8-g-50.png" alt="">
+                 <img class="iconsimgs" src="./Assert/icons8-e-50.png" alt=""> 
+                 <img class="iconsimgs" src="./Assert/icons8-diamond-ring-50.png" alt="">
+            </div>
+        </div>
+        <div class="closediv">
+            <a href=""><button class="btn">OK</button></a>
+        </div>
+    </div>
+    <div id="output5">
+        <div class="topdiv">
+            <div class="para">
+                <p id="parag9">🖤</p>
+            </div>
+            <div class="imoj">💑</div>
+            <div class="para1">
+                <p id="parag10">💛</p>
+            </div>
+        </div>
+        <div class="bodydiv">
+            <div class="iconsimg">
+                <img class="iconsimgs" src="./Assert/icons8-crying-baby-50.png" alt="">
+                <img class="iconsimgs" src="./Assert/icons8-e-50.png" alt="">
+                <img class="iconsimgs" src="./Assert/icons8-n-50.png" alt="">
+                <img class="iconsimgs" src="./Assert/icons8-e-50.png" alt="">
+                <img class="iconsimgs" src="./Assert/icons8-mu-50.png" alt="">
+                <img class="iconsimgs" src="./Assert/icons8-number-4-50.png" alt="">
+                <img class="iconsimgs" src="./Assert/icons8-angry-66.png" alt="">
+            </div>
+        </div>
+        <div class="closediv">
+            <a href=""><button class="btn">OK</button></a>
+        </div>
+    </div>
+    <div id="output6">
+        <div class="topdiv">
+            <div class="para">
+                <p id="parag11">🖤</p>
+            </div>
+            <div class="imoj">💑</div>
+            <div class="para1">
+                <p id="parag12">💛</p>
+            </div>
+        </div>
+        <div class="bodydiv">
+            <div class="iconsimg">
+                <img class="iconsimgs" src="./Assert/icons8-s-50.png" alt="">
+                <img class="iconsimgs" src="./Assert/icons8-i-50.png" alt="">
+                <img class="iconsimgs" src="./Assert/icons8-s-50.png" alt="">
+                <img class="iconsimgs" src="./Assert/icons8-t-50.png" alt="">
+                <img class="iconsimgs" src="./Assert/icons8-e-50.png" alt="">
+                <img class="iconsimgs" src="./Assert/icons8-r-50.png" alt="">
+                <img class="iconsimgs" src="./Assert/icons8-doll-50.png" alt="">
+            </div>
+        </div>
+        <div class="closediv">
+            <a href=""><button class="btn">OK</button></a>
+        </div>
+    </div>
+
+
+
+    <script>
+        function upperCase() {
+            const test1 = document.getElementById("textInput1");
+            const test2 = document.getElementById("textInput2");
+            test1.value = test1.value.toUpperCase();
+            test2.value = test2.value.toUpperCase();
+        }
+
+
+        function flames() {
+
+            let firstname = document.getElementById("textInput1").value;
+            let secondname = document.getElementById("textInput2").value;
+            let a = firstname.toLowerCase()
+            let b = a.split("");
+            let c = secondname.toLowerCase()
+            let d = c.split("");
+
+            for (i = 0; i < b.length; i++) {
+                for (j = 0; j < d.length; j++) {
+                    if (b[i] == d[j]) {
+                        b.splice(i, 1)
+                        d.splice(j, 1)
+                        i--
+                    }
+                }
+            }
+
+            let e = [...b, ...d]
+            console.log(e.length)
+
+
+
+            if ([3, 5, 14, 16, 18, 21, 23, 32, 34].includes(e.length)) {
+                document.getElementById("output1").style.display = "grid"
+                document.getElementById("parag1").innerHTML = firstname.toUpperCase()
+                document.getElementById("parag2").innerHTML = secondname.toUpperCase()
+            }
+            else if ([10, 19, 36, 37, 39, 41].includes(e.length)) {
+                document.getElementById("output2").style.display = "grid"
+                document.getElementById("parag3").innerHTML = firstname.toUpperCase()
+                document.getElementById("parag4").innerHTML = secondname.toUpperCase()
+            }
+            else if ([8, 12, 13, 17, 28, 30, 35, 46, 50].includes(e.length)) {
+                document.getElementById("output3").style.display = "grid"
+                document.getElementById("parag5").innerHTML = firstname.toUpperCase()
+                document.getElementById("parag6").innerHTML = secondname.toUpperCase()
+            }
+            else if ([6, 11, 15, 26, 31, 33, 44, 48, 49].includes(e.length)) {
+                document.getElementById("output4").style.display = "grid"
+                document.getElementById("parag7").innerHTML = firstname.toUpperCase()
+                document.getElementById("parag8").innerHTML = secondname.toUpperCase()
+            }
+            else if ([2, 4, 7, 9, 20, 22, 24, 25, 42].includes(e.length)) {
+                document.getElementById("output5").style.display = "grid"
+                document.getElementById("parag9").innerHTML = firstname.toUpperCase()
+                document.getElementById("parag10").innerHTML = secondname.toUpperCase()
+            }
+            else if ([1, 27, 29, 38, 40, 43, 45, 47].includes(e.length)) {
+                document.getElementById("output6").style.display = "grid"
+                document.getElementById("parag11").innerHTML = firstname.toUpperCase()
+                document.getElementById("parag12").innerHTML = secondname.toUpperCase()
+            }
+
+        }
+        function reset() {
+            document.getElementById("textInput1").value = "";
+            document.getElementById("textInput2").value = "";
+        }
+
+
+    </script>
+
+
+
+
+</body>
+
+</html>
