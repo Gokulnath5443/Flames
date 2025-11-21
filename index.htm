@@ -9,7 +9,7 @@
         * {
             margin: 0%;
             padding: 0%;
-            box-sizing: border-box;
+          /* box-sizing: border-box; */
 
         }
 
@@ -450,6 +450,11 @@
             box-shadow: 1px 4px 9px rgb(255, 85, 142);
             background-color: rgb(255, 255, 255);
         }
+
+        /* , */
+
+
+
     </style>
 </head>
 
@@ -468,8 +473,8 @@
             </div>
         </div>
         <div class="subcontainerinput">
-            <input type="text" class="inputs" id="textInput1" placeholder="NAME 1 : 🖤" oninput="upperCase()"> <input
-                type="text" class="inputs" id="textInput2" placeholder="NAME 2 : 💛" oninput="upperCase()">
+            <input type="text" class="inputs" id="textInput1" placeholder="YOUR NAME: 🖤" oninput="upperCase()"> <input
+                type="text" class="inputs" id="textInput2" placeholder="PARTNER NAME: 💛" oninput="upperCase()">
 
         </div>
         <div class="subcontainerbutton"> <button class="btn" onclick="flames()">calculate</button>
@@ -665,34 +670,46 @@
             let e = [...b, ...d]
             console.log(e.length)
 
+            let flames=["FRIEND","LOVE","AFFECTION","MARRIAGE","ENEMY","SISTER"]
+            let count =0
+
+            while (flames.length>1){
+                count=(count+e.length-1)%flames.length
+                flames.splice(count,1)
+            }
 
 
-            if ([3, 5, 14, 16, 18, 21, 23, 32, 34].includes(e.length)) {
+
+            
+
+
+
+            if (flames[0]=="FRIEND") {
                 document.getElementById("output1").style.display = "grid"
                 document.getElementById("parag1").innerHTML = firstname.toUpperCase()
                 document.getElementById("parag2").innerHTML = secondname.toUpperCase()
             }
-            else if ([10, 19, 36, 37, 39, 41].includes(e.length)) {
+            else if (flames[0]=="LOVE") {
                 document.getElementById("output2").style.display = "grid"
                 document.getElementById("parag3").innerHTML = firstname.toUpperCase()
                 document.getElementById("parag4").innerHTML = secondname.toUpperCase()
             }
-            else if ([8, 12, 13, 17, 28, 30, 35, 46, 50].includes(e.length)) {
+            else if (flames[0]=="AFFECTION") {
                 document.getElementById("output3").style.display = "grid"
                 document.getElementById("parag5").innerHTML = firstname.toUpperCase()
                 document.getElementById("parag6").innerHTML = secondname.toUpperCase()
             }
-            else if ([6, 11, 15, 26, 31, 33, 44, 48, 49].includes(e.length)) {
+            else if (flames[0]=="MARRIAGE") {
                 document.getElementById("output4").style.display = "grid"
                 document.getElementById("parag7").innerHTML = firstname.toUpperCase()
                 document.getElementById("parag8").innerHTML = secondname.toUpperCase()
             }
-            else if ([2, 4, 7, 9, 20, 22, 24, 25, 42].includes(e.length)) {
+            else if (flames[0]=="ENEMY") {
                 document.getElementById("output5").style.display = "grid"
                 document.getElementById("parag9").innerHTML = firstname.toUpperCase()
                 document.getElementById("parag10").innerHTML = secondname.toUpperCase()
             }
-            else if ([1, 27, 29, 38, 40, 43, 45, 47].includes(e.length)) {
+            else if (flames[0]=="SISTER") {
                 document.getElementById("output6").style.display = "grid"
                 document.getElementById("parag11").innerHTML = firstname.toUpperCase()
                 document.getElementById("parag12").innerHTML = secondname.toUpperCase()
